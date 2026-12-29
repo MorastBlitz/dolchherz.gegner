@@ -12,7 +12,7 @@ import {
 import { registriereKarten } from './cards';
 import { t } from './i18n';
 import { CODEMARKEN, baueBibliothek, eingebauteDaten, leseOrdner, type Bibliothekseintrag } from './model/library';
-import { slug, uebersetzeSchluessel } from './model/keys';
+import { normalisiereEinrueckung, slug, uebersetzeSchluessel } from './model/keys';
 import { Kartenregister, type Kartendefinition } from './registry';
 import { type Begegnungsposten, berechneKampfpunkte, budget } from './regeln/kampfpunkte';
 import { DhOrakelSettingTab, STANDARDEINSTELLUNGEN } from './settings';
@@ -30,6 +30,19 @@ function liesYaml(quelle: string): Roh {
 		}
 		return {};
 	} catch (fehler) {
+		// Tabulatoren sind als YAML-Einrückung unzulässig, in Notizen aber üblich.
+		const normalisiert = normalisiereEinrueckung(quelle);
+		if (normalisiert !== quelle) {
+			try {
+				const daten: unknown = parseYaml(normalisiert);
+				if (typeof daten === 'object' && daten !== null && !Array.isArray(daten)) {
+					return daten as Roh;
+				}
+				return {};
+			} catch {
+				// Der ursprüngliche Fehler wird unten gemeldet.
+			}
+		}
 		console.error('Dolchherz Orakel: Codeblock ist kein gültiges YAML.', fehler);
 		new Notice(t('meldung.yamlFehler'));
 		return {};

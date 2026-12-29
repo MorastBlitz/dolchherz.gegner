@@ -43,6 +43,23 @@ export function parseText(wert: unknown): string | undefined {
 	return typeof wert === 'string' && wert.trim() !== '' ? wert.trim() : undefined;
 }
 
+/**
+ * Ersetzt Tabulatoren in der Einrückung durch Leerzeichen.
+ *
+ * YAML erlaubt Tabulatoren nicht als Einrückung. In Notizen und eigenen
+ * Datenbeständen kommen sie trotzdem vor. Der Aufrufer versucht daher zuerst
+ * den Originaltext und greift nur bei einem Lesefehler auf diese Fassung
+ * zurück. Tabulatoren innerhalb einer Zeile bleiben unangetastet.
+ */
+export function normalisiereEinrueckung(quelle: string): string {
+	const zeilen = quelle.split('\n').map((zeile) => {
+		const einzug = zeile.match(/^[ \t]+/)?.[0];
+		if (!einzug || !einzug.includes('\t')) return zeile;
+		return einzug.replace(/\t/g, '  ') + zeile.slice(einzug.length);
+	});
+	return zeilen.join('\n');
+}
+
 /** Zahl aus Zahl oder Text; nicht lesbare Werte ergeben `standard`. */
 export function parseZahl(wert: unknown, standard = 0): number {
 	if (typeof wert === 'number' && Number.isFinite(wert)) return wert;

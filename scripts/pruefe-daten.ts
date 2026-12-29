@@ -13,7 +13,11 @@ import SCHAUPLAETZE_DATEN from '../data/schauplaetze.json';
 import { registriereKarten } from '../src/cards';
 import { normalisiereWurf, wuerfle } from '../src/dice';
 import { entferneCodeblock, istCodeblockEnde, istWertekastenAnfang } from '../src/model/library';
-import { neueKartenId, uebersetzeSchluessel } from '../src/model/keys';
+import {
+	neueKartenId,
+	normalisiereEinrueckung,
+	uebersetzeSchluessel,
+} from '../src/model/keys';
 import { Kartenregister } from '../src/registry';
 import { Zustandsspeicher } from '../src/state';
 import type { PluginState } from '../src/types';
@@ -258,6 +262,17 @@ pruefe(!istWertekastenAnfang('```statblock'), '"statblock" ist kein Wertekasten'
 pruefe(!istWertekastenAnfang('```'), 'Leerer Zaun ist kein Wertekasten');
 pruefe(!istWertekastenAnfang('Text'), 'Fließtext ist kein Wertekasten');
 pruefe(istCodeblockEnde('```'), 'Codeblockende');
+
+gleich(
+	'name: Bär\nangriff:\n  bonus: "+1"',
+	normalisiereEinrueckung('name: Bär\nangriff:\n\tbonus: "+1"'),
+	'Einrückung: Tabulator wird zu Leerzeichen'
+);
+gleich(
+	'art: gegner\nfaehigkeiten:\n  - name: Biss\n    text: A\tB',
+	normalisiereEinrueckung('art: gegner\nfaehigkeiten:\n\t- name: Biss\n\t  text: A\tB'),
+	'Einrückung: Tabulatoren im Text bleiben erhalten'
+);
 
 const notiz = [
 	'# Begegnung',

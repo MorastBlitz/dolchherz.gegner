@@ -3,7 +3,7 @@ import GEGNER_DATEN from '../../data/gegner.json';
 import SCHAUPLAETZE_DATEN from '../../data/schauplaetze.json';
 import type { Kartendefinition, Kartenregister } from '../registry';
 import type { Herkunft, Karte, Roh } from '../types';
-import { slug, uebersetzeSchluessel } from './keys';
+import { normalisiereEinrueckung, slug, uebersetzeSchluessel } from './keys';
 
 /**
  * Sprachen, die als Codeblock einen Wertekasten enthalten.
@@ -83,6 +83,22 @@ function sammleDateien(ordner: TFolder, ergebnis: TFile[]): void {
 	}
 }
 
+/**
+ * Liest YAML und versucht bei einem Fehler erneut mit Leerzeichen-Einrückung.
+ *
+ * YAML verbietet Tabulatoren als Einrückung; in Notizen und eigenen Beständen
+ * kommen sie dennoch vor. Tabulatoren im Text bleiben unverändert.
+ */
+function parseYamlMitTabs(quelle: string): unknown {
+	try {
+		return parseYaml(quelle);
+	} catch (fehler) {
+		const normalisiert = normalisiereEinrueckung(quelle);
+		if (normalisiert === quelle) throw fehler;
+		return parseYaml(normalisiert);
+	}
+}
+
 /** Liest Wertekästen aus den Codeblöcken einer Markdown-Datei. */
 function leseCodebloecke(inhalt: string): Roh[] {
 	const bloecke: Roh[] = [];
@@ -93,7 +109,7 @@ function leseCodebloecke(inhalt: string): Roh[] {
 
 	let treffer: RegExpExecArray | null;
 	while ((treffer = muster.exec(inhalt)) !== null) {
-		const daten: unknown = parseYaml(treffer[1] ?? '');
+		const daten: unknown = parseYamlMitTabs(treffer[1] ?? '');
 		if (typeof daten === 'object' && daten !== null && !Array.isArray(daten)) {
 			bloecke.push(daten as Roh);
 		}
@@ -119,7 +135,7 @@ async function leseDatei(app: App, datei: TFile): Promise<Roh[]> {
 		return alsListe(JSON.parse(inhalt));
 	}
 	if (datei.extension === 'yml' || datei.extension === 'yaml') {
-		return alsListe(parseYaml(inhalt));
+		return alsListe(parseYamlMitTabs(inhalt));
 	}
 	if (datei.extension === 'md') {
 		return leseCodebloecke(inhalt);
