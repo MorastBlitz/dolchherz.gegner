@@ -4,7 +4,7 @@ import type DolchherzOrakel from './main';
 import { ANPASSUNGEN } from './regeln/kampfpunkte';
 import type { Einstellungen } from './types';
 
-const REPOSITORY = 'https://github.com/MorastBlitz/dolchherz.md';
+const REPOSITORY = 'https://github.com/MorastBlitz/dolchherz.gegner';
 const HANDBUCH = `${REPOSITORY}/blob/main/docs/handbuch.md`;
 
 export const STANDARDEINSTELLUNGEN: Einstellungen = {

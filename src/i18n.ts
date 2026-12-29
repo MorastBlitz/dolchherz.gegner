@@ -59,7 +59,7 @@ const DE = {
 	'befehl.kartenzustandZuruecksetzen': 'Markierten Kartenzustand zurücksetzen',
 
 	// Menüband
-	'band.menue': 'dolchherz.md',
+	'band.menue': 'dolchherz.gegner',
 
 	// Suchdialog
 	'suche.platzhalter': 'Wertekasten suchen …',
@@ -127,7 +127,7 @@ const DE = {
 	'einstellung.richtwerteBeschreibung':
 		'Zeigt einen Hinweis im Wertekasten, wenn Werte von den SRD-Richtwerten des Rangs abweichen.',
 	'einstellung.ueber': 'Über dieses Plugin',
-	'einstellung.projekt': 'dolchherz.md {version}',
+	'einstellung.projekt': 'dolchherz.gegner {version}',
 	'einstellung.projektBeschreibung':
 		'Quellcode, Lizenz und neue Versionen stehen im GitHub-Repository.',
 	'einstellung.handbuch': 'Handbuch',

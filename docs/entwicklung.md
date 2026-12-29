@@ -7,7 +7,7 @@
 Du brauchst Node.js 22 (LTS „Jod“, wie in der CI).
 
 ```sh
-git clone https://github.com/MorastBlitz/dolchherz.md && cd dolchherz.md
+git clone https://github.com/MorastBlitz/dolchherz.gegner && cd dolchherz.gegner
 npm ci
 npm run build
 npm run pruefen
@@ -79,7 +79,7 @@ alle Daten gilt die [Lizenz der Spielinhalte](../README.de.md#lizenz-und-rechtli
 
 ## Unterschiede zu BeastVault
 
-| Bereich | BeastVault | dolchherz.md |
+| Bereich | BeastVault | dolchherz.gegner |
 | --- | --- | --- |
 | Sprache | Englisch | Deutsch: Oberfläche, Befehle, Feldnamen und Daten |
 | Codeblock | `daggerheart` | `dolchherz`; `daggerheart` bleibt lesbar |

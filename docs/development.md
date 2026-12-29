@@ -9,7 +9,7 @@ Identifiers and code comments are in German.
 You need Node.js 22 (LTS "Jod", the version used in CI).
 
 ```sh
-git clone https://github.com/MorastBlitz/dolchherz.md && cd dolchherz.md
+git clone https://github.com/MorastBlitz/dolchherz.gegner && cd dolchherz.gegner
 npm ci
 npm run build
 npm run pruefen
@@ -80,7 +80,7 @@ under the [license for the game content](../README.md#license-and-legal), not th
 
 ## Differences from BeastVault
 
-| Area | BeastVault | dolchherz.md |
+| Area | BeastVault | dolchherz.gegner |
 | --- | --- | --- |
 | Language | English | German: interface, commands, field names and data |
 | Code block | `daggerheart` | `dolchherz`; `daggerheart` can still be read |

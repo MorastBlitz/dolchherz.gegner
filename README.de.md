@@ -1,4 +1,4 @@
-# dolchherz.md
+# dolchherz.gegner
 
 [![MIT-Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue)](LICENSE)
 
@@ -21,11 +21,11 @@ Bearbeitung von [BeastVault](https://github.com/ly0va/beastvault) von Lev Potomk
 
 ## Installation
 
-1. Lege in deinem Vault den Ordner `.obsidian/plugins/dolchherz.md` an.
+1. Lege in deinem Vault den Ordner `.obsidian/plugins/dolchherz.gegner` an.
 2. Kopiere `main.js`, `manifest.json` und `styles.css` aus dem
-   [neuesten Release](https://github.com/MorastBlitz/dolchherz.md/releases/latest) hinein.
+   [neuesten Release](https://github.com/MorastBlitz/dolchherz.gegner/releases/latest) hinein.
 3. Starte Obsidian neu, falls es geöffnet war.
-4. Aktiviere **dolchherz.md** unter Einstellungen → Community-Plugins.
+4. Aktiviere **dolchherz.gegner** unter Einstellungen → Community-Plugins.
 
 Zum Aktualisieren ersetzt du die drei Dateien. Deine markierten Werte und Einstellungen stehen im selben Ordner in `data.json`;
 diese Datei bleibt, wie sie ist.
