@@ -1,7 +1,7 @@
 {
 	"id": "dolchherz.gegner",
 	"name": "dolchherz.gegner",
-	"version": "0.2.1",
+	"version": "0.3.0",
 	"minAppVersion": "1.9.14",
 	"description": "Gegner- und Schauplatz-Wertekästen für Daggerheart. Deutschsprachig, erweiterbar um weitere Kartentypen.",
 	"author": "MorastBlitz",
