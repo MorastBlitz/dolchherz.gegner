@@ -1,7 +1,12 @@
 {
 	"name": "dolchherz.md",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Obsidian-Plugin für Gegner- und Schauplatz-Wertekästen in Daggerheart (deutsch)",
+	"homepage": "https://github.com/MorastBlitz/dolchherz.md#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/MorastBlitz/dolchherz.md.git"
+	},
 	"main": "main.js",
 	"scripts": {
 		"dev": "node esbuild.config.mjs",

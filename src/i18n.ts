@@ -126,6 +126,12 @@ const DE = {
 	'einstellung.richtwerte': 'Abweichungen von den Rang-Richtwerten melden',
 	'einstellung.richtwerteBeschreibung':
 		'Zeigt einen Hinweis im Wertekasten, wenn Werte von den SRD-Richtwerten des Rangs abweichen.',
+	'einstellung.ueber': 'Über dieses Plugin',
+	'einstellung.projekt': 'dolchherz.md {version}',
+	'einstellung.projektBeschreibung':
+		'Quellcode, Lizenz und neue Versionen stehen im GitHub-Repository.',
+	'einstellung.handbuch': 'Handbuch',
+	'einstellung.repository': 'GitHub-Repository',
 } as const;
 
 export type Textschluessel = keyof typeof DE;

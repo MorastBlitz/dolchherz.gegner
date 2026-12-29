@@ -4,6 +4,9 @@ import type DolchherzOrakel from './main';
 import { ANPASSUNGEN } from './regeln/kampfpunkte';
 import type { Einstellungen } from './types';
 
+const REPOSITORY = 'https://github.com/MorastBlitz/dolchherz.md';
+const HANDBUCH = `${REPOSITORY}/blob/main/docs/handbuch.md`;
+
 export const STANDARDEINSTELLUNGEN: Einstellungen = {
 	standardFarbe: '#8A5CF5',
 	farbwahlAnzeigen: true,
@@ -135,6 +138,23 @@ export class DhOrakelSettingTab extends PluginSettingTab {
 					this.plugin.einstellungen.richtwerteMelden = wert;
 					uebernehmen();
 				})
+			);
+
+		new Setting(containerEl).setName(t('einstellung.ueber')).setHeading();
+
+		new Setting(containerEl)
+			.setName(t('einstellung.projekt', { version: this.plugin.manifest.version }))
+			.setDesc(t('einstellung.projektBeschreibung'))
+			.addButton((knopf) =>
+				knopf
+					.setButtonText(t('einstellung.handbuch'))
+					.onClick(() => window.open(HANDBUCH))
+			)
+			.addButton((knopf) =>
+				knopf
+					.setButtonText(t('einstellung.repository'))
+					.setCta()
+					.onClick(() => window.open(REPOSITORY))
 			);
 	}
 }
