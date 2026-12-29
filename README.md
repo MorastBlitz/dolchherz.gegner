@@ -51,7 +51,7 @@ You can also write your own stat blocks. The [manual](docs/manual.md) explains t
 - Tracks conditions: the three standard ones plus your own, each of which can be marked as temporary
 - Adds up the battle points of the current note in the status bar, with the budget and the six adjustments from the SRD
 - Loads your own stat blocks from a folder in the vault (JSON, YAML or Markdown)
-- Reads `daggerheart` code blocks with English field names, with [one limitation](docs/manual.md#english-stat-blocks)
+- Reads `daggerheart` code blocks with English field names ([details](docs/manual.md#english-stat-blocks))
 - Marks Fear features and shows the size of hordes
 - Can point out values that differ from the SRD guidelines for the tier
 

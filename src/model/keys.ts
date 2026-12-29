@@ -28,6 +28,7 @@ const SCHLUESSEL_ALIASE: Record<string, string> = {
 	impulses: 'anregungen',
 	adversaries: 'moegliche_gegner',
 	potential_adversaries: 'moegliche_gegner',
+	attack: 'angriff',
 	weapon: 'waffe',
 	range: 'distanz',
 	damage: 'schaden',

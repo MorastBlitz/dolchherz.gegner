@@ -125,7 +125,7 @@ The plugin does not show empty or missing fields.
 | `erfahrung` | Experiences, separated by commas | `Magisches Wissen +2` |
 | `faehigkeiten` | List of features | |
 
-If the type contains a horde size such as `Horde (2/TP)`, the stat block shows the remaining size as soon as you mark hit points.
+If the type contains a horde size such as `Horde (2/TP)`, the stat block shows the remaining size. It goes down as you mark hit points.
 
 ### Environments
 
@@ -240,12 +240,11 @@ The plugin also shows `daggerheart` code blocks from BeastVault. It translates t
 | `thresholds` | `schwellen` |
 | `hp` | `tp` |
 | `xp`, `experience` | `erfahrung` |
+| `attack` | `angriff` (here only the attack modifier) |
 | `weapon`, `range`, `damage`, `dmg` | `waffe`, `distanz`, `schaden` |
 | `features`, `feats` | `faehigkeiten` |
 | `impulses` | `anregungen` |
 | `adversaries`, `potential_adversaries` | `moegliche_gegner` |
-
-**Limitation:** the English field `attack` (attack modifier) is not carried over yet. Rename it to `bonus` and the value appears.
 
 The plugin does not read code blocks from Fantasy Statblocks (`statblock`).
 

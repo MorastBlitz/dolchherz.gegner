@@ -53,7 +53,7 @@ Du kannst auch eigene Wertekästen schreiben. Das [Handbuch](docs/handbuch.md) e
 - Verfolgt Zustände: die drei Standardzustände und eigene, die sich jeweils als vorübergehend markieren lassen
 - Zählt in der Statusleiste die Kampfpunkte der aktuellen Notiz, mit Budget und den sechs Anpassungen aus dem SRD
 - Lädt eigene Wertekästen aus einem Ordner im Vault (JSON, YAML oder Markdown)
-- Liest `daggerheart`-Codeblöcke mit englischen Feldnamen, mit [einer Einschränkung](docs/handbuch.md#englische-wertekästen)
+- Liest `daggerheart`-Codeblöcke mit englischen Feldnamen ([Einzelheiten](docs/handbuch.md#englische-wertekästen))
 - Kennzeichnet Furchtfähigkeiten und zeigt die Größe von Horden
 - Meldet auf Wunsch Werte, die von den SRD-Richtwerten des Rangs abweichen
 

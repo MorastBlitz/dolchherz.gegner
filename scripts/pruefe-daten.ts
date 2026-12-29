@@ -23,6 +23,7 @@ import { Zustandsspeicher } from '../src/state';
 import type { PluginState } from '../src/types';
 import { berechneKampfpunkte, budget, KAMPFPUNKTE_JE_TYP } from '../src/regeln/kampfpunkte';
 import { hordenGroesse, normalisiereTyp } from '../src/regeln/typen';
+import { statusleiste } from '../src/ui/primitives';
 
 const gegnerDaten = GEGNER_DATEN as unknown as Record<string, unknown>[];
 const schauplatzDaten = SCHAUPLAETZE_DATEN as unknown as Record<string, unknown>[];
@@ -262,6 +263,65 @@ pruefe(!istWertekastenAnfang('```statblock'), '"statblock" ist kein Wertekasten'
 pruefe(!istWertekastenAnfang('```'), 'Leerer Zaun ist kein Wertekasten');
 pruefe(!istWertekastenAnfang('Text'), 'Fließtext ist kein Wertekasten');
 pruefe(istCodeblockEnde('```'), 'Codeblockende');
+
+// Englische Vorlage: `attack` trägt den Angriffsmodifikator, der Rest steht flach daneben.
+const baer = register.lese(
+	uebersetzeSchluessel({
+		name: 'Bear',
+		tier: 1,
+		type: 'Bruiser',
+		hp: 7,
+		attack: 1,
+		weapon: 'Claws',
+		range: 'Melee',
+		damage: '1d8+3 phy',
+	})
+)?.rumpf as Record<string, unknown> | undefined;
+gleich(
+	{ bonus: '+1', waffe: 'Claws', distanz: 'Melee', schaden: '1d8+3 phy' },
+	baer?.angriff,
+	'Englischer Wertekasten: Angriff'
+);
+
+// Hordengröße: muss schon beim ersten Zeichnen erscheinen, nicht erst nach einem Klick.
+/** Texte, die `statusleiste` für ein Exemplar ausgibt, bei `markiert` Trefferpunkten. */
+function statusTexte(typ: string, tp: number, markiert: number): string[] {
+	const texte: string[] = [];
+	const element = (): Record<string, unknown> => ({
+		createEl: (_art: string, angaben?: { text?: string }) => {
+			if (angaben?.text) texte.push(angaben.text);
+			return element();
+		},
+		createSpan: (angaben?: { text?: string }) => {
+			if (angaben?.text) texte.push(angaben.text);
+			return element();
+		},
+		setText: (text: string) => texte.push(text),
+		addEventListener: () => undefined,
+	});
+	const kontext = {
+		id: 'horde',
+		anzahl: 1,
+		karte: { typ, faehigkeiten: [] },
+		instanzbereich: element,
+		plugin: { einstellungen: {}, zustand: { lese: () => markiert } },
+	};
+	statusleiste(kontext as unknown as Parameters<typeof statusleiste>[0], {
+		tp,
+		stress: 0,
+		schwellen: [],
+	});
+	return texte;
+}
+pruefe(statusTexte('Horde (2/TP)', 6, 0).includes('Hordengröße: 12'), 'Hordengröße: sofort sichtbar');
+pruefe(
+	statusTexte('Horde (2/TP)', 6, 4).includes('Hordengröße: 4'),
+	'Hordengröße: berücksichtigt gespeicherte Trefferpunkte'
+);
+pruefe(
+	!statusTexte('Solo', 6, 0).some((text) => text.startsWith('Hordengröße')),
+	'Hordengröße: nur bei Horden'
+);
 
 gleich(
 	'name: Bär\nangriff:\n  bonus: "+1"',

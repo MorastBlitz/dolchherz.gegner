@@ -123,7 +123,7 @@ Leere und fehlende Felder zeigt das Plugin nicht an.
 | `erfahrung` | Erfahrungen, durch Komma getrennt | `Magisches Wissen +2` |
 | `faehigkeiten` | Liste der Fähigkeiten | |
 
-Steht im Typ eine Hordengröße wie `Horde (2/TP)`, zeigt der Wertekasten die verbleibende Größe an, sobald du Trefferpunkte markierst.
+Steht im Typ eine Hordengröße wie `Horde (2/TP)`, zeigt der Wertekasten die verbleibende Größe an. Sie sinkt mit den markierten Trefferpunkten.
 
 ### Schauplätze
 
@@ -236,13 +236,11 @@ Codeblöcke `daggerheart` aus BeastVault zeigt das Plugin ebenfalls an. Es über
 | `thresholds` | `schwellen` |
 | `hp` | `tp` |
 | `xp`, `experience` | `erfahrung` |
+| `attack` | `angriff` (hier nur der Angriffsmodifikator) |
 | `weapon`, `range`, `damage`, `dmg` | `waffe`, `distanz`, `schaden` |
 | `features`, `feats` | `faehigkeiten` |
 | `impulses` | `anregungen` |
 | `adversaries`, `potential_adversaries` | `moegliche_gegner` |
-
-**Einschränkung:** Das englische Feld `attack` (Angriffsmodifikator) wird noch nicht übernommen. Benenne es in `bonus` um, dann
-erscheint der Wert.
 
 Codeblöcke von Fantasy Statblocks (`statblock`) liest das Plugin nicht.
 

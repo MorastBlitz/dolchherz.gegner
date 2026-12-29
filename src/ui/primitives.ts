@@ -291,6 +291,9 @@ export function statusleiste(ctx: Renderkontext, werte: Statuswerte): void {
 			});
 		}
 
+		// Einmal sofort ausführen, damit die Anzeige nicht erst nach einem Klick erscheint.
+		for (const aktualisiere of nachAenderung) aktualisiere();
+
 		zeile.addEventListener('change', () => {
 			for (const aktualisiere of nachAenderung) aktualisiere();
 		});
