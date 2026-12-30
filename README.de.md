@@ -64,7 +64,7 @@ Du kannst auch eigene Wertekästen schreiben. Das [Handbuch](docs/handbuch.md) e
 | Das Plugin benutzen: Format der Wertekästen, Felder, eigene Bibliothek, Einstellungen | [Handbuch](docs/handbuch.md) | [Manual](docs/manual.md) |
 | Am Plugin arbeiten: Bauen, Prüfen, neue Kartentypen, Daten | [Entwicklung](docs/entwicklung.md) | [Development](docs/development.md) |
 
-Die Einstellungen des Plugins verweisen auf dieses Repository und auf das Handbuch.
+Die Einstellungen des Plugins verweisen auf dieses Repository, das Handbuch und die Lizenz.
 
 ## Stand
 

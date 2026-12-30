@@ -261,4 +261,4 @@ The plugin does not read code blocks from Fantasy Statblocks (`statblock`).
 | „Einträge mit doppeltem Namen ignorieren“ | on | Only the first stat block found with a name is used |
 | „Abweichungen von den Rang-Richtwerten melden“ | off | Note in the stat block if difficulty or thresholds differ from the guidelines for the tier |
 
-„Über dieses Plugin“ (about this plugin) shows the installed version and links to the German manual and this repository.
+„Über dieses Plugin“ (about this plugin) shows the installed version and links to the German manual, this repository and the license.

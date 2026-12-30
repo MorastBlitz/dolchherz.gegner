@@ -62,7 +62,7 @@ You can also write your own stat blocks. The [manual](docs/manual.md) explains t
 | Using the plugin: stat block format, fields, own library, settings | [Manual](docs/manual.md) | [Handbuch](docs/handbuch.md) |
 | Working on the plugin: building, checks, new card types, data | [Development](docs/development.md) | [Entwicklung](docs/entwicklung.md) |
 
-The settings page of the plugin links to this repository and to the German manual.
+The settings page of the plugin links to this repository, the German manual and the license.
 
 ## Status
 

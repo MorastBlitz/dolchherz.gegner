@@ -127,11 +127,12 @@ const DE = {
 	'einstellung.richtwerteBeschreibung':
 		'Zeigt einen Hinweis im Wertekasten, wenn Werte von den SRD-Richtwerten des Rangs abweichen.',
 	'einstellung.ueber': 'Über dieses Plugin',
-	'einstellung.projekt': 'dolchherz.gegner {version}',
+	'einstellung.projekt': 'Version {version}',
 	'einstellung.projektBeschreibung':
-		'Quellcode, Lizenz und neue Versionen stehen im GitHub-Repository.',
+		'Quellcode und neue Versionen auf GitHub. Code unter der MIT-Lizenz, Spielinhalte unter der DPCGL.',
 	'einstellung.handbuch': 'Handbuch',
-	'einstellung.repository': 'GitHub-Repository',
+	'einstellung.repository': 'GitHub',
+	'einstellung.lizenz': 'Lizenz',
 } as const;
 
 export type Textschluessel = keyof typeof DE;

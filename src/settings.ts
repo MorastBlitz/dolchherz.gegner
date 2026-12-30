@@ -6,6 +6,7 @@ import type { Einstellungen } from './types';
 
 const REPOSITORY = 'https://github.com/MorastBlitz/dolchherz.gegner';
 const HANDBUCH = `${REPOSITORY}/blob/main/docs/handbuch.md`;
+const LIZENZ = `${REPOSITORY}/blob/main/README.de.md#lizenz-und-rechtliches`;
 
 export const STANDARDEINSTELLUNGEN: Einstellungen = {
 	standardFarbe: '#8A5CF5',
@@ -153,8 +154,12 @@ export class DhOrakelSettingTab extends PluginSettingTab {
 			.addButton((knopf) =>
 				knopf
 					.setButtonText(t('einstellung.repository'))
-					.setCta()
 					.onClick(() => window.open(REPOSITORY))
+			)
+			.addButton((knopf) =>
+				knopf
+					.setButtonText(t('einstellung.lizenz'))
+					.onClick(() => window.open(LIZENZ))
 			);
 	}
 }

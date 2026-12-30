@@ -257,4 +257,4 @@ Codeblöcke von Fantasy Statblocks (`statblock`) liest das Plugin nicht.
 | Einträge mit doppeltem Namen ignorieren | an | Nur der zuerst gefundene Wertekasten wird verwendet |
 | Abweichungen von den Rang-Richtwerten melden | aus | Hinweis im Wertekasten, wenn Schwierigkeitsgrad oder Schwellen abweichen |
 
-Unter „Über dieses Plugin“ stehen die installierte Version und Links zu diesem Handbuch und zum Repository.
+Unter „Über dieses Plugin“ stehen die installierte Version und Links zu diesem Handbuch, zum Repository und zur Lizenz.
